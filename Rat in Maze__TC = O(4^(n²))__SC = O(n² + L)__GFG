@@ -1,0 +1,151 @@
+//////////////////////// CODE ////////////////////////////////
+
+
+class Solution {
+  public ArrayList<String> ratInMaze(int[][] maze) {
+
+    ArrayList<String> res = new ArrayList<>();                 // Stores all valid paths
+    int n = maze.length;                                       // Size of maze
+
+    if (maze[0][0] == 0 || maze[n - 1][n - 1] == 0) {         // Checks start and end
+      return res;                                              // No valid path
+    }
+
+    boolean vis[][] = new boolean[n][n];                       // Tracks visited cells
+
+    solve(0, 0, maze, vis, "", res, n);                       // Starts DFS
+
+    return res;                                                // Returns all paths
+  }
+
+  public void solve(int i, int j, int maze[][], boolean vis[][], String s,
+                    ArrayList<String> res, int n) {
+
+    if (i == n - 1 && j == n - 1) {                            // Reached destination
+      res.add(s);                                              // Stores current path
+      return;                                                  // Stops recursion
+    }
+
+    vis[i][j] = true;                                          // Marks current cell visited
+
+    if (i+1 < n && maze[i+1][j] == 1 && !vis[i+1][j])         // Checks down
+      solve(i+1, j, maze, vis, s + "D", res, n);              // Moves down
+
+    if (j - 1 >= 0 && maze[i][j - 1] == 1 && !vis[i][j - 1])  // Checks left
+      solve(i, j - 1, maze, vis, s + "L", res, n);            // Moves left
+
+    if (j + 1 < n && maze[i][j + 1] == 1 && !vis[i][j + 1])   // Checks right
+      solve(i, j + 1, maze, vis, s + "R", res, n);            // Moves right
+
+    if (i - 1 >= 0 && maze[i - 1][j] == 1 && !vis[i - 1][j])  // Checks up
+      solve(i - 1, j, maze, vis, s + "U", res, n);            // Moves up
+
+    vis[i][j] = false;                                         // Backtracks
+  }
+}
+
+
+//////////////////////// DRY RUN /////////////////////////////
+
+Example 1:
+
+Input:
+
+
+1  0  0  0
+1  1  0  1
+1  1  0  0
+0  1  1  1
+
+
+Path 1: DDRDRR
+
+Path 1 – DDRDRR
+
+Green = path taken
+
+Path 2: DRDDRR
+
+Start (0,0)
+   |
+   D
+   |
+   R
+   |
+   D
+   |
+   D
+   |
+   R
+   |
+   R
+   |
+Destination (3,3)
+
+Output:
+["DDRDRR", "DRDDRR"]
+
+-----------------------------------------
+Example 2:
+
+Input:
+
+1  0
+1  0
+
+S  0
+↓  0
+E  0
+
+Output:
+[]
+
+
+No valid path exists because the destination is blocked.
+
+//////////////////////// QUESTION ////////////////////////////
+
+Rat in Maze
+
+Given a square binary matrix maze[][] containing values 0 and 1, find all possible paths for a rat to travel from the top-left cell to the bottom-right cell.
+
+- 1 represents an open cell through which the rat can move.
+- 0 represents a blocked cell that cannot be traversed.
+- The rat can move in four directions: Up (U), Down (D), Left (L), and Right (R).
+- The rat cannot visit the same cell more than once in a path.
+
+Return all valid paths as strings consisting of U, D, L, and R.
+
+Note: Return the paths in lexicographically increasing order. If no valid path exists, return an empty list.
+
+----------------------------------
+Examples:
+----------------------------------
+Example 1:
+
+Input:
+maze[][] = [[1,0,0,0],
+            [1,1,0,1],
+            [1,1,0,0],
+            [0,1,1,1]]
+
+Output:
+["DDRDRR", "DRDDRR"]
+
+----------------------------------
+Example 2:
+
+Input:
+maze[][] = [[1,0],
+            [1,0]]
+
+Output:
+[]
+
+**Constraints:
+
+- 2 ≤ mat.size() ≤ 5
+- 0 ≤ mat[i][j] ≤ 1
+- mat[i].size() = mat.size()
+
+Important correction: Your code uses four-direction DFS with backtracking. Its time complexity is exponential in the worst case, not O(n log n). The auxiliary space is O(n²) for the visited matrix and recursion stack, excluding the stored output paths.
