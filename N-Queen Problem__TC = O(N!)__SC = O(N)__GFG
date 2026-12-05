@@ -1,0 +1,101 @@
+//////////////////////// CODE ////////////////////////////////
+
+class Solution {
+
+    public ArrayList<ArrayList<Integer>> nQueen(int n) {
+
+        ArrayList<ArrayList<Integer>> res = new ArrayList<>();                // Stores all valid solutions
+
+        int col[] = new int[n];                                               // Tracks occupied columns
+        int leftDiag[] = new int[2 * n - 1];                                  // Tracks left diagonals
+        int rightDiag[] = new int[2 * n - 1];                                 // Tracks right diagonals
+
+        solve(0, n, col, leftDiag, rightDiag, new ArrayList<>(), res);        // Start from row 0
+
+        return res;                                                           // Return all solutions
+    }
+
+    void solve(int row, int n, int col[], int leftDiag[],
+               int rightDiag[], ArrayList<Integer> path,
+               ArrayList<ArrayList<Integer>> res) {
+
+        if (row == n) {                                                        // All queens are placed
+            res.add(new ArrayList<>(path));    // Save current solution
+            return;
+        }
+
+        for (int c = 0; c < n; c++) {           // Try every column
+
+            int ld = row - c + n - 1;          // Left diagonal index
+            int rd = row + c;                  // Right diagonal index
+
+            if (col[c] == 0 && leftDiag[ld] == 0 && rightDiag[rd] == 0) { // Check safe position
+
+                col[c] = 1;                    // Mark column occupied
+                leftDiag[ld] = 1;              // Mark left diagonal occupied
+                rightDiag[rd] = 1;             // Mark right diagonal occupied
+
+                path.add(c + 1);               // Store column (1-based indexing)
+
+                solve(row + 1, n, col, leftDiag, rightDiag, path, res); // Move to next row
+
+                path.remove(path.size() - 1);  // Remove queen (backtrack)
+
+                col[c] = 0;                    // Unmark column
+                leftDiag[ld] = 0;              // Unmark left diagonal
+                rightDiag[rd] = 0;             // Unmark right diagonal
+            }
+        }
+    }
+}
+
+
+//////////////////////// DRY RUN /////////////////////////////
+
+Example: n = 4
+
+Solution 1: [2, 4, 1, 3]
+
+Row 1 → Column 2
+Row 2 → Column 4
+Row 3 → Column 1
+Row 4 → Column 3
+
+Output: [2, 4, 1, 3]
+
+Solution 2: [3, 1, 4, 2]
+
+Output: [3, 1, 4, 2]
+
+Final Output: [[2, 4, 1, 3], [3, 1, 4, 2]]
+
+//////////////////////// QUESTION ////////////////////////////
+
+N-Queen Problem
+
+The N-Queens puzzle is the problem of placing N queens on an N × N chessboard such that no two queens attack each other.
+Two queens attack each other if they are placed in the same row, same column, or same diagonal.
+Given an integer n representing the number of queens, find all distinct solutions. Each solution is represented as an array of size n, 
+where the ith element (1-based indexing) denotes the column position of the queen placed in the ith row.
+Note: You may return the solutions in any order.
+
+Examples:
+
+---
+Input: n = 1
+Output: [1]
+Explanation: Only one queen can be placed in the single cell available.
+
+---
+Input: n = 4
+Output: [[2, 4, 1, 3], [3, 1, 4, 2]]
+Explanation: There are 2 possible solutions for n = 4.
+
+---
+Input: n = 3
+Output: []
+Explanation: There are no possible solutions for n = 3.
+
+---
+Constraints:
+1 ≤ n ≤ 10
