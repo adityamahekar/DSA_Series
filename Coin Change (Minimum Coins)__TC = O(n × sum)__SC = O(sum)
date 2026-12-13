@@ -1,0 +1,111 @@
+//////////////////////// CODE ////////////////////////////////
+
+class Solution {
+
+    public int minCoins(int coins[], int sum) {
+        if (sum == 0) return 0;
+
+        final int INF = Integer.MAX_VALUE;
+        int[] dp = new int[sum + 1];                  // Stores minimum coins
+        java.util.Arrays.fill(dp, INF);               // Initialize with infinity
+        dp[0] = 0;                                    // Zero coins for sum 0
+
+        for (int s = 1; s <= sum; s++) {              // Check each sum
+            for (int c : coins) {                     // Try every coin
+                if (c <= s && dp[s - c] != INF) {     // Check valid coin
+                    dp[s] = Math.min(dp[s], dp[s - c] + 1); // Update minimum
+                }
+            }
+        }
+
+        return dp[sum] == INF ? -1 : dp[sum];         // Return answer
+    }
+}
+
+//////////////////////// DRY RUN ////////////////////////////
+
+Example 1:
+
+Input: coins[] = [25, 10, 5], sum = 30
+
+       25       5
+        |       |
+        +-------+
+            |
+          30
+
+Output: 2
+
+
+Example 2:
+
+Input: coins[] = [9, 6, 5, 1], sum = 19
+
+        9    +    9    +    1
+        |         |         |
+        +---------+---------+
+                  |
+                 19
+
+Output: 3
+
+
+Example 3:
+
+Input: coins[] = [5, 1], sum = 0
+
+          0 coins
+             |
+          Sum = 0
+
+Output: 0
+
+
+Example 4:
+
+Input: coins[] = [4, 6, 2], sum = 5
+
+        4       6       2
+        |       |       |
+        +-------+-------+
+                |
+          Cannot make 5
+
+Output: -1
+
+
+//////////////////////// QUESTION ////////////////////////////
+
+Coin Change (Minimum Coins)
+----------------------------------------------------------------
+Given an array coins[], where each element represents a coin
+of a different denomination, and a target value sum.
+You have an unlimited supply of each coin type.
+
+Find the minimum number of coins needed to obtain the target
+sum. If it is not possible to form the sum using the given
+coins, return -1.
+----------------------------------------------------------------
+Examples:
+----------------------------------------------------------------
+Input: coins[] = [25, 10, 5], sum = 30
+Output: 2
+Explanation: Minimum 2 coins needed, 25 and 5.
+----------------------------------------------------------------
+Input: coins[] = [9, 6, 5, 1], sum = 19
+Output: 3
+Explanation: 19 = 9 + 9 + 1.
+----------------------------------------------------------------
+Input: coins[] = [5, 1], sum = 0
+Output: 0
+Explanation: For 0 sum, we do not need a coin.
+----------------------------------------------------------------
+Input: coins[] = [4, 6, 2], sum = 5
+Output: -1
+Explanation: Not possible to make the given sum.
+----------------------------------------------------------------
+Constraints:
+
+0 ≤ sum ≤ 10⁴
+1 ≤ coins.size() ≤ 10³
+1 ≤ coins[i] ≤ 10⁴
