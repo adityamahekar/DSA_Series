@@ -1,0 +1,108 @@
+//////////////////////// CODE ////////////////////////////////
+
+class Solution {
+    public int lcs(String s1, String s2) {
+
+        int n = s1.length();
+        int m = s2.length();
+
+        int[][] dp = new int[n + 1][m + 1];          // Stores LCS lengths
+
+        for (int i = 1; i <= n; i++) {              // Traverse first string
+            for (int j = 1; j <= m; j++) {          // Traverse second string
+
+                if (s1.charAt(i - 1) == s2.charAt(j - 1)) {
+                    dp[i][j] = 1 + dp[i - 1][j - 1]; // Match characters
+                } else {
+                    dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]); // Skip one character
+                }
+            }
+        }
+
+        return dp[n][m];                            // Return LCS length
+    }
+}
+
+//////////////////////// DRY RUN ////////////////////////////
+
+Example 1:
+------------------------------------------------------------------------
+Input:
+s1 = "ABCDGH"
+s2 = "AEDFHR"
+
+       A   B   C   D   G   H
+       |           |       |
+       A           D       H
+
+LCS = "ADH"
+
+Output: 3
+
+-------------------------------------------------------------------------
+Example 2:
+
+Input:
+s1 = "ABC"
+s2 = "AC"
+
+       A   B   C
+       |       |
+       A       C
+
+LCS = "AC"
+
+Output: 2
+
+--------------------------------------------------------------------------
+Example 3:
+
+Input:
+s1 = "XYZW"
+s2 = "XYWZ"
+
+       X   Y   Z   W
+       |   |       |
+       X   Y   W   Z
+
+LCS = "XYW" or "XYZ"
+
+Output: 3
+
+//////////////////////// QUESTION ////////////////////////////
+
+Longest Common Subsequence
+--------------------------------------------------------------
+Given two strings s1 and s2, return the length of their
+longest common subsequence (LCS). If there is no common
+subsequence, return 0.
+
+A subsequence is a sequence that can be derived from the
+given string by deleting some or no elements without
+changing the order of the remaining elements.
+
+For example, "ABE" is a subsequence of "ABCDE".
+--------------------------------------------------------------
+Examples:
+--------------------------------------------------------------
+Input: s1 = "ABCDGH", s2 = "AEDFHR"
+Output: 3
+Explanation: The longest common subsequence is "ADH",
+which has a length of 3.
+---------------------------------------------------------------
+Input: s1 = "ABC", s2 = "AC"
+Output: 2
+Explanation: The longest common subsequence is "AC",
+which has a length of 2.
+---------------------------------------------------------------
+Input: s1 = "XYZW", s2 = "XYWZ"
+Output: 3
+Explanation: The longest common subsequences are "XYZ"
+and "XYW", both of length 3.
+---------------------------------------------------------------
+Constraints:
+
+1 ≤ s1.size(), s2.size() ≤ 10³
+
+s1 consists only of uppercase English alphabets.
+s2 consists only of uppercase English alphabets.
